@@ -96,7 +96,8 @@ public class DeckImportController {
             // get the game format with the same name of current game type (if any)
             this.currentDeckFormat = gameType.getDeckFormat();
             this.currentGameFormat = switch (gameType) {
-                case Commander -> FModel.getEffectiveCommanderFormat();
+                case Commander -> FModel.getFormats().get("Commander");
+                case DuelCommander -> FModel.getFormats().get("Duel Commander");
                 case Brawl -> FModel.getEffectiveBrawlFormat();
                 default -> FModel.getFormats().get(gameType.name());
             };

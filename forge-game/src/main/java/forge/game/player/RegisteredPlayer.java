@@ -151,14 +151,6 @@ public class RegisteredPlayer {
     		final Set<GameType> appliedVariants, final Deck deck,	              //General vars
     		final Iterable<PaperCard> schemes, final boolean playerIsArchenemy,   //Archenemy specific vars
     		final Iterable<PaperCard> planes, final CardPool vanguardAvatar) {   //Planechase and Vanguard
-		return forVariants(playerCount, appliedVariants, deck, schemes, playerIsArchenemy, planes, vanguardAvatar, false);
-	}
-
-    public static RegisteredPlayer forVariants(final int playerCount,
-            final Set<GameType> appliedVariants, final Deck deck,
-            final Iterable<PaperCard> schemes, final boolean playerIsArchenemy,
-            final Iterable<PaperCard> planes, final CardPool vanguardAvatar,
-            final boolean duelCommander) {
     	RegisteredPlayer start = new RegisteredPlayer(deck);
     	if (appliedVariants.contains(GameType.Archenemy) && playerIsArchenemy) {
     		start.setStartingLife(40); // 904.5: The Archenemy has 40 life.
@@ -174,9 +166,7 @@ public class RegisteredPlayer {
         }
     	if (appliedVariants.contains(GameType.Commander)) {
             start.commanders = deck.getCommanders();
-            if (!duelCommander) {
-                start.setStartingLife(start.getStartingLife() + 20); // 903.7: ...each player sets his or her life total to 40
-            }
+            start.setStartingLife(start.getStartingLife() + 20); // 903.7: ...each player sets his or her life total to 40
 		                                                         // Modified for layering of variants to life +20
     	}
         if (appliedVariants.contains(GameType.Oathbreaker)) {
@@ -185,6 +175,11 @@ public class RegisteredPlayer {
     	if (appliedVariants.contains(GameType.TinyLeaders)) {
             start.commanders = deck.getCommanders();
             start.setStartingLife(start.getStartingLife() + 5);
+        }
+        if (appliedVariants.contains(GameType.DuelCommander)) {
+            start.commanders = deck.getCommanders();
+            // Duel Commander 401.1: each player begins with 20 life, the base total, so nothing is added
+            // (unlike Commander's +20 above); other variants still layer on top of it.
         }
         if (appliedVariants.contains(GameType.Brawl)) {
             start.commanders = deck.getCommanders();

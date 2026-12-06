@@ -16,7 +16,6 @@ public class GameRules {
     private boolean AISideboardingEnabled = false;
     private boolean sideboardForAI = false;
     private boolean allowCheatShuffle = false;
-    private boolean duelCommander = false;
     private final Set<GameType> appliedVariants = EnumSet.noneOf(GameType.class);
     private int simTimeout = 120;
 
@@ -105,14 +104,6 @@ public class GameRules {
         this.allowCheatShuffle = allowCheatShuffle;
     }
 
-    public boolean isDuelCommander() {
-        return duelCommander;
-    }
-
-    public void setDuelCommander(final boolean duelCommander) {
-        this.duelCommander = duelCommander;
-    }
-
     public int getGamesToWinMatch() {
         return gamesToWinMatch;
     }
@@ -134,7 +125,8 @@ public class GameRules {
         return appliedVariants.contains(GameType.Commander)
                 || appliedVariants.contains(GameType.Oathbreaker)
                 || appliedVariants.contains(GameType.TinyLeaders)
-                || appliedVariants.contains(GameType.Brawl);
+                || appliedVariants.contains(GameType.Brawl)
+                || appliedVariants.contains(GameType.DuelCommander);
     }
 
     /** Teams take turns and hold priority together (CR 805), as in Two-Headed Giant. */

@@ -107,8 +107,8 @@ public final class AvailableActions {
         if (sa.getPayCosts() == null || !sa.getPayCosts().hasManaCost()) {
             return true;
         }
-        // Human action prediction must not apply AI-only mana heuristics such as Black Lotus conservation.
-        return ComputerUtilMana.canPayManaCostForHumanActionPrediction(sa, player, 0, false);
+        // TODO include RemoveDeck:All when they weren't used
+        return ComputerUtilMana.canPayManaCost(sa, player, 0, false);
     }
 
     private static boolean checkTimeout(long deadlineNanos, long timeoutMs) {

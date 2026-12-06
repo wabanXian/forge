@@ -3,7 +3,6 @@ package forge.game.player;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import forge.LobbyPlayer;
-import forge.StaticData;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.deck.DeckSection;
@@ -152,6 +151,14 @@ public class RegisteredPlayer {
     		final Set<GameType> appliedVariants, final Deck deck,	              //General vars
     		final Iterable<PaperCard> schemes, final boolean playerIsArchenemy,   //Archenemy specific vars
     		final Iterable<PaperCard> planes, final CardPool vanguardAvatar) {   //Planechase and Vanguard
+		return forVariants(playerCount, appliedVariants, deck, schemes, playerIsArchenemy, planes, vanguardAvatar, false);
+	}
+
+    public static RegisteredPlayer forVariants(final int playerCount,
+            final Set<GameType> appliedVariants, final Deck deck,
+            final Iterable<PaperCard> schemes, final boolean playerIsArchenemy,
+            final Iterable<PaperCard> planes, final CardPool vanguardAvatar,
+            final boolean duelCommander) {
     	RegisteredPlayer start = new RegisteredPlayer(deck);
     	if (appliedVariants.contains(GameType.Archenemy) && playerIsArchenemy) {
     		start.setStartingLife(40); // 904.5: The Archenemy has 40 life.
@@ -167,7 +174,7 @@ public class RegisteredPlayer {
         }
     	if (appliedVariants.contains(GameType.Commander)) {
             start.commanders = deck.getCommanders();
-            if (!StaticData.instance().isUseDuelCommanderOverride()) {
+            if (!duelCommander) {
                 start.setStartingLife(start.getStartingLife() + 20); // 903.7: ...each player sets his or her life total to 40
             }
 		                                                         // Modified for layering of variants to life +20

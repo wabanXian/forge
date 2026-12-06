@@ -534,7 +534,8 @@ public class DuelScene extends ForgeScene {
             addEffect(oppEffects, playerEffects, enemy.effect);
 
         applyAdventureDeckRules(mainGameType.getDeckFormat(), allowsIllegalCommander(playerEffects));
-        humanPlayer = RegisteredPlayer.forVariants(playerCount, appliedVariants, playerDeck, null, false, null, null);
+        humanPlayer = RegisteredPlayer.forVariants(playerCount, appliedVariants, playerDeck, null, false, null, null,
+                FModel.isDuelCommanderOverride());
         LobbyPlayer playerObject = GamePlayerUtil.getGuiPlayer();
         FSkin.getAvatars().put(playerAvatarKey, advPlayer.avatar());
         playerObject.setAvatarIndex(playerAvatarKey);
@@ -598,7 +599,8 @@ public class DuelScene extends ForgeScene {
             //A copy of the player's deck keeps the player's commander, already checked by applyAdventureDeckRules.
             if (deck != this.playerDeck && mainGameType.getDeckFormat().hasCommander() && !allowsIllegalCommander(oppEffects))
                 deck = withoutIllegalCommanders(deck, mainGameType.getDeckFormat());
-            RegisteredPlayer aiPlayer = RegisteredPlayer.forVariants(playerCount, appliedVariants, deck, null, false, null, null);
+            RegisteredPlayer aiPlayer = RegisteredPlayer.forVariants(playerCount, appliedVariants, deck, null, false,
+                    null, null, FModel.isDuelCommanderOverride());
 
             LobbyPlayer enemyPlayer = GamePlayerUtil.createAiPlayer(currentEnemy.getName(), selectAI(currentEnemy.ai, bossBattle && eventData == null));
             enemyPlayer.setName(enemy.getDisplayName()); //Override name if defined in the map.(only supported for 1 enemy atm)

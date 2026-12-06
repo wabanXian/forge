@@ -715,7 +715,7 @@ public class Player extends GameEntity implements Comparable<Player> {
         if (source.isCommander() && isCombat
                 && !this.getGame().getRules().hasAppliedVariant(GameType.Oathbreaker)
                 && !this.getGame().getRules().hasAppliedVariant(GameType.TinyLeaders)
-                && !StaticData.instance().isUseDuelCommanderOverride()
+                && !this.getGame().getRules().isDuelCommander()
                 && !this.getGame().getRules().hasAppliedVariant(GameType.Brawl)) {
             // In case that commander is merged permanent, get the real commander card
             final Card realCommander = source.getRealCommander();

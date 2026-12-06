@@ -16,6 +16,7 @@ public class GameRules {
     private boolean AISideboardingEnabled = false;
     private boolean sideboardForAI = false;
     private boolean allowCheatShuffle = false;
+    private boolean duelCommander = false;
     private final Set<GameType> appliedVariants = EnumSet.noneOf(GameType.class);
     private int simTimeout = 120;
 
@@ -102,6 +103,14 @@ public class GameRules {
     }
     public void setAllowCheatShuffle(boolean allowCheatShuffle) {
         this.allowCheatShuffle = allowCheatShuffle;
+    }
+
+    public boolean isDuelCommander() {
+        return duelCommander;
+    }
+
+    public void setDuelCommander(final boolean duelCommander) {
+        this.duelCommander = duelCommander;
     }
 
     public int getGamesToWinMatch() {

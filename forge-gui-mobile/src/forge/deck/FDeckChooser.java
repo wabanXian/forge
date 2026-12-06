@@ -1595,9 +1595,11 @@ public class FDeckChooser extends FScreen {
                 appliedVariants.add(variant);
 
                 List<RegisteredPlayer> players = new ArrayList<>();
-                RegisteredPlayer humanPlayer = RegisteredPlayer.forVariants(2, appliedVariants, userDeck, null, false, null, null);
+                RegisteredPlayer humanPlayer = RegisteredPlayer.forVariants(2, appliedVariants, userDeck, null, false,
+                        null, null, FModel.isDuelCommanderOverride());
                 humanPlayer.setPlayer(GamePlayerUtil.getGuiPlayer());
-                RegisteredPlayer aiPlayer = RegisteredPlayer.forVariants(2, appliedVariants, aiDeck, null, false, null, null);
+                RegisteredPlayer aiPlayer = RegisteredPlayer.forVariants(2, appliedVariants, aiDeck, null, false,
+                        null, null, FModel.isDuelCommanderOverride());
                 aiPlayer.setPlayer(GamePlayerUtil.createAiPlayer());
                 players.add(humanPlayer);
                 players.add(aiPlayer);

@@ -121,6 +121,8 @@ public class HostedMatch {
         if (appliedVariants != null && !appliedVariants.isEmpty()) {
             gameRules.setAppliedVariants(appliedVariants);
         }
+        gameRules.setDuelCommander(gameRules.hasAppliedVariant(GameType.Commander)
+                && FModel.isDuelCommanderOverride());
 
         final List<RegisteredPlayer> sortedPlayers = Lists.newArrayList(players);
         // teammates must keep their adjacent seats (CR 805.1)

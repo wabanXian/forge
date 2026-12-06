@@ -700,7 +700,8 @@ public abstract class GameLobby implements IHasGameType {
                     }
                 }
 
-                rp = RegisteredPlayer.forVariants(activeSlots.size(), variantTypes, deck, schemes, isArchenemy, planes, avatarPool);
+                rp = RegisteredPlayer.forVariants(activeSlots.size(), variantTypes, deck, schemes, isArchenemy, planes,
+                        avatarPool, FModel.isDuelCommanderOverride());
             }
 
             rp.setTeamNumber(team);

@@ -501,6 +501,14 @@ public final class FModel {
         return getFormats().get(isHistoricBrawlOverride() ? "Historic Brawl" : "Brawl");
     }
 
+    /** Local format data used behind public Commander/Brawl choices, not as standalone UI formats. */
+    public static boolean isInternalFormatOverride(final GameFormat format) {
+        if (format == null) {
+            return false;
+        }
+        return "Duel Commander".equals(format.getName()) || "Historic Brawl".equals(format.getName());
+    }
+
     public static IStorage<CardBlock> getFantasyBlocks() {
         return fantasyBlocks.get();
     }

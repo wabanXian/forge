@@ -52,7 +52,8 @@ public final class FormatChoices {
         for (final GameFormat format : FModel.getFormats().getOrderedList()) {
             // Archived formats open from ARCHIVED. Commander card pools are listed through their game types below.
             if (format.getFormatType() == GameFormat.FormatType.ARCHIVED
-                    || format.getFormatSubType() == GameFormat.FormatSubType.COMMANDER) {
+                    || format.getFormatSubType() == GameFormat.FormatSubType.COMMANDER
+                    || FModel.isInternalFormatOverride(format)) {
                 continue;
             }
             if (format.getFormatType() != group) {

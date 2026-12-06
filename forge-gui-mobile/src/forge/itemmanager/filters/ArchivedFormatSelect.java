@@ -46,6 +46,9 @@ public class ArchivedFormatSelect extends FScreen {
             }
         }
         for (GameFormat format: FModel.getFormats().getOrderedList()){
+            if (FModel.isInternalFormatOverride(format)) {
+                continue;
+            }
             switch(format.getFormatType()){
                 case SANCTIONED:
                     lstFormats.addItem(format, 0);

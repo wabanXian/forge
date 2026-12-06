@@ -43,6 +43,9 @@ public class DialogChooseFormats {
 		List<FCheckBox> archived = new ArrayList<>();
 
 		for (GameFormat format : FModel.getFormats().getOrderedList()){
+			if (FModel.isInternalFormatOverride(format)) {
+				continue;
+			}
 			FCheckBox box = new FCheckBox(format.getName());
 			box.setName(format.getName());
 			switch (format.getFormatType()){
